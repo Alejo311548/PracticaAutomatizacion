@@ -4,6 +4,8 @@ import io.cucumber.java.Before;
 import net.serenitybdd.annotations.Managed;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
+import net.serenitybdd.screenplay.actors.Cast;
+import net.serenitybdd.screenplay.actors.OnStage;
 import org.openqa.selenium.WebDriver;
 
 public class Hooks {
@@ -15,9 +17,16 @@ public class Hooks {
 
     @Before
     public void setUp() {
+
+
+        OnStage.setTheStage(new Cast());
+
         if (user == null) {
             user = Actor.named("Levi");
         }
+
+        OnStage.theActorCalled("Levi");
+
         user.can(BrowseTheWeb.with(theDriver));
     }
 }

@@ -21,7 +21,7 @@ public class SelectProductStepDefinition {
 
     public final String NAME_PRODUCT = "Blue Top";
 
-    @Given("that the user is authenticated and on the productpage")
+    @Given("the user is authenticated and on the productpage")
     public void thatTheUserIsAuthenticatedAndOnTheProductpage() {
         user.attemptsTo(ClickOn.button(PRODUCTS));
         WaitTime.putWaitTimeOf(1000);
@@ -58,4 +58,5 @@ public class SelectProductStepDefinition {
         );
 
     }
+
 }
